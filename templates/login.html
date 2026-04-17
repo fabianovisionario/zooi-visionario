@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zooi Visionário - Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { 
+            background-color: #1a1a1a; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .login-card {
+            background: #222;
+            border: 1px solid #ff7f0e;
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .logo-login {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+        .form-control {
+            background: #333;
+            border: 1px solid #444;
+            color: white;
+            text-align: center;
+        }
+        .form-control:focus {
+            background: #333;
+            border-color: #ff7f0e;
+            color: white;
+            box-shadow: none;
+        }
+        .btn-entrar {
+            background: #ff7f0e;
+            border: none;
+            color: black;
+            font-weight: bold;
+            padding: 12px;
+            transition: 0.3s;
+        }
+        .btn-entrar:hover {
+            background: #e66e00;
+            color: black;
+        }
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h3 class="text-white fw-bold mb-4">ÁREA DO <span style="color: #ff7f0e;">DONO</span></h3>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="error-msg"><i class="bi bi-exclamation-triangle-fill"></i> {{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <div class="mb-4">
+                <label class="text-muted small mb-2 d-block text-uppercase">Chave de Segurança</label>
+                <input type="password" name="senha" class="form-control form-control-lg" placeholder="••••••" required autofocus>
+            </div>
+            
+            <button type="submit" class="btn btn-entrar w-100 rounded-pill mb-3">
+                ACESSAR PAINEL
+            </button>
+            
+            <a href="/" class="text-muted text-decoration-none small">
+                <i class="bi bi-arrow-left"></i> Voltar ao site
+            </a>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

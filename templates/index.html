@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zooi Visionário</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .hero { background: #1a1a1a; text-align: center; border-bottom: 5px solid #ff7f0e; }
+        .hero-logo-banner { width: 100%; max-width: 600px; height: auto; }
+        
+        .btn-menu { position: fixed; top: 15px; left: 15px; z-index: 1100; background: #1a1a1a; color: #ff7f0e; border: 2px solid #ff7f0e; border-radius: 5px; padding: 8px 12px; }
+        
+        .offcanvas { background-color: #1a1a1a !important; color: white !important; width: 280px !important; border-right: 4px solid #ff7f0e; }
+        .nav-link-custom { padding: 10px 25px; display: block; color: #bbb; text-decoration: none; border-bottom: 1px solid #222; font-size: 0.9rem; }
+        .nav-link-custom:hover { background: #222; color: #ff7f0e; }
+
+        .card-veiculo { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 35px; background: white; overflow: hidden; }
+        .media-container { width: 100%; aspect-ratio: 4 / 3; background: #000; }
+        .carousel-item img, .carousel-item video { width: 100%; height: 100%; object-fit: cover; }
+
+        footer { background: #000; color: #fff; padding: 15px 0; margin-top: 30px; border-top: 1px solid #ff7f0e; font-size: 0.7rem; }
+        .micro-card { display: inline-flex; align-items: center; background: #111; padding: 3px 8px; border-radius: 4px; margin: 2px; border: 1px solid #333; }
+        .micro-card i { color: #ff7f0e; margin-right: 5px; }
+        .dev-link { color: #ff7f0e; text-decoration: none; font-weight: bold; border: 1px solid #ff7f0e; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<button class="btn-menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+    <i class="bi bi-list fs-2"></i>
+</button>
+
+<div class="hero">
+    <img src="/static/zoivisionario.jpg" alt="Logo" class="hero-logo-banner">
+</div>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title text-warning">ESTOQUE ZOOI</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <div class="accordion accordion-flush" id="accMenu">
+            
+            <div class="accordion-item" style="background:transparent">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#cCarros">CARROS</button>
+                </h2>
+                <div id="cCarros" class="accordion-collapse collapse" data-bs-parent="#accMenu">
+                    <div class="accordion-body p-0">
+                        <a href="/categoria/Volkswagen" class="nav-link-custom">VOLKSWAGEN</a>
+                        <a href="/categoria/Fiat" class="nav-link-custom">FIAT</a>
+                        <a href="/categoria/Ford" class="nav-link-custom">FORD</a>
+                        <a href="/categoria/Chevrolet" class="nav-link-custom">CHEVROLET</a>
+                        <a href="/categoria/Renault" class="nav-link-custom">RENAULT</a>
+                        <a href="/categoria/Toyota" class="nav-link-custom">TOYOTA</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item" style="background:transparent">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#cPicapes">PICAPES</button>
+                </h2>
+                <div id="cPicapes" class="accordion-collapse collapse" data-bs-parent="#accMenu">
+                    <div class="accordion-body p-0">
+                        <a href="/categoria/Fiat Picape" class="nav-link-custom">FIAT (STRADA/TORO)</a>
+                        <a href="/categoria/Toyota Picape" class="nav-link-custom">TOYOTA (HILUX)</a>
+                        <a href="/categoria/Chevrolet Picape" class="nav-link-custom">CHEVROLET (S10/MONTANA)</a>
+                        <a href="/categoria/Ford Picape" class="nav-link-custom">FORD (RANGER)</a>
+                        <a href="/categoria/Volkswagen Picape" class="nav-link-custom">VW (AMAROK/SAVEIRO)</a>
+                        <a href="/categoria/Mitsubishi Picape" class="nav-link-custom">MITSUBISHI (L200)</a>
+                        <a href="/categoria/Picapes" class="nav-link-custom text-info fw-bold">TODAS AS PICAPES</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item" style="background:transparent">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#cMotos">MOTOS</button>
+                </h2>
+                <div id="cMotos" class="accordion-collapse collapse" data-bs-parent="#accMenu">
+                    <div class="accordion-body p-0">
+                        <a href="/categoria/Honda 160 / 150" class="nav-link-custom">HONDA (160 / 150)</a>
+                        <a href="/categoria/Biz" class="nav-link-custom">BIZ / SCOOTER</a>
+                        <a href="/categoria/Yamaha" class="nav-link-custom">YAMAHA</a>
+                        <a href="/categoria/Outras Motos" class="nav-link-custom">OUTRAS MARCAS</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <a href="/" class="nav-link-custom text-info fw-bold mt-2">VER TODO ESTOQUE</a>
+        <a href="/login" class="nav-link-custom text-warning fw-bold mt-4">🔒 ÁREA DO DONO</a>
+    </div>
+</div>
+
+<div class="container mt-5 text-center">
+    <h3 class="fw-bold mb-4">{{ categoria_ativa }}</h3>
+    <div class="row justify-content-center">
+        {% for v in veiculos %}
+        <div class="col-12 col-lg-8">
+            <div class="card card-veiculo">
+                <div id="carousel{{ v.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                    <div class="carousel-inner">
+                        {% for item in v.arquivos %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <div class="media-container">
+                                {% if item.tipo == 'video' %}
+                                <video src="{{ item.url }}" controls loop muted playsinline></video>
+                                {% else %}
+                                <img src="{{ item.url }}">
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h2 class="fw-bold">{{ v.marca }} {{ v.modelo if v.modelo and v.modelo != 'None' else '' }}</h2>
+                    <p class="text-muted">Ano: {{ v.ano }}</p>
+                    <div class="bg-light p-2 rounded mb-3 text-start"><p class="mb-0">{{ v.descricao }}</p></div>
+                    <h4 class="fw-bold" style="color:#ff7f0e">R$ {{ v.preco }}</h4>
+                    <a href="https://wa.me/5533997029692" class="btn btn-dark w-100 fw-bold py-3 mt-2">TENHO INTERESSE</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="text-center">
+    <div class="container">
+        <div class="micro-card"><i class="bi bi-shield-check"></i> <b>Segurança:</b> Ativa</div>
+        <div class="micro-card"><i class="bi bi-lock-fill"></i> <b>Privacidade:</b> Protegida</div>
+        <br>
+        <a href="https://wa.me/5533984512784" target="_blank" class="dev-link">DEV: GUSTAVO DEFALT</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
